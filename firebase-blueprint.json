@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A hardware, tool, plumbing, or construction supply product owned by a store operator.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "name": {
+          "type": "string",
+          "description": "Product display name in Arabic or French (1-120 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed product description (1-1500 chars)."
+        },
+        "priceDzd": {
+          "type": "number",
+          "description": "Unit price in Algerian Dinar (DZD), between 0 and 100000000."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category identifier matching the store filter chips.",
+          "enum": ["power_tools", "hand_tools", "plumbing", "construction", "other"]
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "True when product is available (متوفر), false when out of stock (نفدت الكمية / غير متوفر)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional remote HTTP/HTTPS product image URL (max 2000 chars)."
+        },
+        "imageData": {
+          "type": "string",
+          "description": "Optional compressed JPEG Base64 data URI uploaded from the device Photo Picker (max 250000 chars)."
+        },
+        "presetImageKey": {
+          "type": "string",
+          "description": "Optional bundled sample image key for pre-populated products.",
+          "enum": ["saw", "hammer", "pipe", "vibrator"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "name", "description", "priceDzd", "category", "inStock", "createdAt", "updatedAt"]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Tracks whether the initial 4 sample hardware products have been seeded for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "True once initial sample hardware products have been seeded."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "seeded", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "User-scoped hardware store product catalog items."
+    },
+    "/users/{userId}/meta/{metaId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "Per-user catalog initialization metadata preventing re-seeding after deletions."
+    }
+  }
+}

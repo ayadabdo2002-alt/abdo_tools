@@ -1,0 +1,6 @@
+{
+  "name": "sassi tools",
+  "description": "Arabic (RTL) hardware, tools, and plumbing product catalog and inventory management app for sassi tools in Algeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
